@@ -6,7 +6,6 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-dotenv.config();
 
 app.get("/",(req,res)=>{
     res.json({
@@ -16,3 +15,5 @@ app.get("/",(req,res)=>{
 });
 
 export default app;
+import messageRoutes from "./routes/messageRoutes.js";
+app.use("/api/messages",messageRoutes);
